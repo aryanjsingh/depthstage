@@ -1,7 +1,7 @@
-"""RoomTake 3D Studio Set builder and 6-DoF Blender renderer.
+"""DepthStage 3D Studio Set builder and 6-DoF Blender renderer.
 
 Builds a photorealistic, architectural warm-modern studio room using local CC0
-Polyhaven assets and renders all frames driven directly by RoomTake's solved
+Polyhaven assets and renders all frames driven directly by DepthStage's solved
 rear-LiDAR + IMU Camera.json (exact 35mm full-frame pinhole intrinsics, 6-DoF
 pose, dynamic TrueDepth focus tracking, and true 3D Cycles motion blur).
 """
@@ -20,7 +20,7 @@ ASSETS_DIR = STUDIO_DIR / 'Assets'
 
 
 def pose_matrix_numpy(R_rt, T_rt, heading_deg=0.0, eye_height=1.42, room_scale=1.0):
-    """Pure-NumPy RoomTake (right, down, forward) -> Blender (right, forward, up) transform."""
+    """Pure-NumPy DepthStage (right, down, forward) -> Blender (right, forward, up) transform."""
     W = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0]], dtype=np.float64)
     C = np.diag([1.0, -1.0, -1.0])
     ang = math.radians(heading_deg)
@@ -81,7 +81,7 @@ if 'bpy' in sys.modules or any('blender' in a.lower() for a in sys.argv[:1]):
 
 def parse_args():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-    p = argparse.ArgumentParser(description='RoomTake 3D Studio Renderer')
+    p = argparse.ArgumentParser(description='DepthStage 3D Studio Renderer')
     p.add_argument('--camera', required=True, help='Path to Camera.json')
     p.add_argument('--output', required=True, help='Output directory for rendered PNG plates')
     p.add_argument('--engine', default='CYCLES', choices=['CYCLES', 'BLENDER_EEVEE'])
@@ -1185,7 +1185,7 @@ def main():
 
     bpy.ops.object.camera_add()
     cam_obj = bpy.context.active_object
-    cam_obj.name = 'RoomTakeCamera'
+    cam_obj.name = 'DepthStageCamera'
     scene.camera = cam_obj
     keyframe_camera_path(
         scene, cam_obj, frames, w_full, h_full,

@@ -2,7 +2,7 @@ import SwiftUI
 import AVFoundation
 import AVKit
 
-@main struct RoomTakeApp: App {
+@main struct DepthStageApp: App {
     var body: some Scene {
         WindowGroup { StudioView().preferredColorScheme(.dark).tint(.signal) }
     }
@@ -56,7 +56,7 @@ final class Desk:ObservableObject {
             var mic=false
             if camera && sound {mic=await AVCaptureDevice.requestAccess(for:.audio)}
             requesting=false
-            guard camera else {warning="Camera access is off. Allow RoomTake in Settings to check the sensors.";return}
+            guard camera else {warning="Camera access is off. Allow DepthStage in Settings to check the sensors.";return}
             guard UIApplication.shared.applicationState != .background else{return}
             live.busy=true
             engine.open(high:high,sound:mic,crispShutter:crispShutter)
@@ -109,7 +109,7 @@ struct StudioView:View {
         .onChange(of:live.recording){_,_ in confirming=false}
         .sheet(isPresented:$library){TakeList(desk:desk)}
         .sheet(isPresented:$details){Details(desk:desk)}
-        .alert("RoomTake",isPresented:Binding(get:{desk.warning != nil},set:{if !$0 {desk.warning=nil}})){
+        .alert("DepthStage",isPresented:Binding(get:{desk.warning != nil},set:{if !$0 {desk.warning=nil}})){
             if AVCaptureDevice.authorizationStatus(for:.video) == .denied {
                 Button("Open Settings"){if let u=URL(string:UIApplication.openSettingsURLString){UIApplication.shared.open(u)}}
             }
@@ -123,7 +123,7 @@ struct StudioView:View {
     private var header:some View{
         HStack(spacing:10) {
             Image(systemName:"viewfinder.circle.fill").font(.title2).foregroundStyle(Color.signal)
-            Text("RoomTake").font(.title3.weight(.semibold)).tracking(-0.5)
+            Text("DepthStage").font(.title3.weight(.semibold)).tracking(-0.5)
             Spacer()
             Button{details=true}label:{Image(systemName:"info.circle").frame(width:44,height:44)}.accessibilityLabel("How capture works")
             libraryButton()

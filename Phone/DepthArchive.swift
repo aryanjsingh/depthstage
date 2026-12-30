@@ -143,9 +143,9 @@ struct DepthArchive: Sendable {
     init(folder: URL) throws {
         let summary = try Data(contentsOf: folder.appendingPathComponent("take.json"))
         guard let meta = try JSONSerialization.jsonObject(with: summary) as? [String:Any],
-              meta["format"] as? String == "RoomTake/1",
+              ["DepthStage/1","RoomTake/1"].contains(meta["format"] as? String ?? ""),
               let t0 = (meta["t0"] as? NSNumber)?.doubleValue else {
-            throw DepthReadError("An indexed RoomTake recording is required.")
+            throw DepthReadError("An indexed DepthStage recording is required.")
         }
         let fps = (meta["targetFPS"] as? NSNumber)?.doubleValue ?? 30
         guard fps.isFinite, fps > 0, fps <= 240 else { throw DepthReadError("Invalid camera rate.") }
@@ -381,7 +381,7 @@ struct ScanSurface: Sendable {
         var data = Data("""
         ply
         format binary_little_endian 1.0
-        comment RoomTake visible surface in metres, Y up
+        comment DepthStage visible surface in metres, Y up
         element vertex \(positions.count/3)
         property float x
         property float y

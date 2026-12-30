@@ -206,10 +206,10 @@ class TrueDepthRelighter:
                  strength=0.68, rim_strength=0.22):
         """
         Args:
-            take: RoomTake Take instance (for TrueDepth maps, intrinsics, lens calibration)
+            take: DepthStage Take instance (for TrueDepth maps, intrinsics, lens calibration)
             real_env_hdr: (H, W, 3) linear RGB real-room probe in Blender base coords
             studio_env_hdr: (H, W, 3) linear RGB virtual-studio probe in Blender studio coords
-            cam_R_front: (N, 3, 3) front camera-to-world rotation matrices (RoomTake coords)
+            cam_R_front: (N, 3, 3) front camera-to-world rotation matrices (DepthStage coords)
             heading_deg: studio heading rotation applied in Blender around +Z
             strength: relighting blend strength [0..1] (0.68 gives natural, photographic skin transfer)
             rim_strength: 3D normal-gated grazing rim strength from studio windows/lights

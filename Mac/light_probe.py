@@ -19,7 +19,7 @@ import numpy as np
 from streams import Take
 from calibration import Lens
 
-# RoomTake world (right, down, forward) -> Blender world (right, forward, up)
+# DepthStage world (right, down, forward) -> Blender world (right, forward, up)
 W_RT_TO_BL = np.array([
     [1.0, 0.0, 0.0],
     [0.0, 0.0, 1.0],
@@ -257,7 +257,7 @@ def reconstruct_light_probe(take, work, alpha_dir=None, eq_h=96, eq_w=192, strid
             dirs_cam = lens.directions(uv_grid[keep], k_arr[i], (w_full, h_full))
             rays_cam = np.column_stack([dirs_cam, np.ones(len(dirs_cam), dtype=np.float64)])
             rays_cam /= np.linalg.norm(rays_cam, axis=1, keepdims=True)
-            # Camera -> RoomTake world -> Blender base world
+            # Camera -> DepthStage world -> Blender base world
             rays_bl = (rays_cam @ R_arr[i].T) @ W_RT_TO_BL.T
             ix, iy = dirs_to_equirect_uv(rays_bl, eq_h, eq_w)
 
@@ -446,7 +446,7 @@ def reconstruct_light_probe(take, work, alpha_dir=None, eq_h=96, eq_w=192, strid
     cv.imwrite(str(work / 'LightProbe.jpg'), vis_big, [cv.IMWRITE_JPEG_QUALITY, 90])
 
     doc = {
-        'format': 'RoomTake lighting v1',
+        'format': 'DepthStage lighting v1',
         'basis': 'Blender world (X right, Y forward, Z up) before heading rotation',
         'coverageFraction': round(float(valid.mean()), 4),
         'rearToFrontRadiometricGain': round(rear_to_front, 4),

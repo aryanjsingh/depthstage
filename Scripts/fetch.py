@@ -35,7 +35,7 @@ def download(url, path, size=None):
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(path.name + '.part')
-    subprocess.run(['curl', '-fsSL', '--retry', '3', '-A', 'roomtake-fetch', '-o', str(part), url], check=True)
+    subprocess.run(['curl', '-fsSL', '--retry', '3', '-A', 'depthstage-fetch', '-o', str(part), url], check=True)
     if size is not None and part.stat().st_size != size:
         raise RuntimeError(f'{path.name}: expected {size} bytes, got {part.stat().st_size}')
     part.replace(path)
@@ -43,7 +43,7 @@ def download(url, path, size=None):
 
 
 def polyhaven(asset):
-    req = urllib.request.Request(f'https://api.polyhaven.com/files/{asset}', headers={'User-Agent': 'roomtake-fetch'})
+    req = urllib.request.Request(f'https://api.polyhaven.com/files/{asset}', headers={'User-Agent': 'depthstage-fetch'})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 

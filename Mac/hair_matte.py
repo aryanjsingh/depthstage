@@ -98,7 +98,7 @@ def produce_sam2_masks(take, raw_dir, fused_dir, sam_dir, ckpt=DEFAULT_SAM2_CKPT
             sys.path.insert(0, str(DEFAULT_SAM2_PKG))
         from sam2.build_sam import build_sam2_video_predictor
     except ImportError as exc:
-        print(f'WARNING: SAM 2.1 dependencies unavailable ({exc}); install RoomTake/Mac/requirements.txt to enable.', flush=True)
+        print(f'WARNING: SAM 2.1 dependencies unavailable ({exc}); install DepthStage/Mac/requirements.txt to enable.', flush=True)
         return None
 
     device = 'mps' if torch.backends.mps.is_available() else 'cpu'
@@ -135,7 +135,7 @@ def produce_sam2_masks(take, raw_dir, fused_dir, sam_dir, ckpt=DEFAULT_SAM2_CKPT
             if not anchors:
                 continue
 
-            with tempfile.TemporaryDirectory(prefix='roomtake_sam2_') as tmp:
+            with tempfile.TemporaryDirectory(prefix='depthstage_sam2_') as tmp:
                 tdir = Path(tmp)
                 for idx, fr in ring:
                     if s0 <= idx < e0:

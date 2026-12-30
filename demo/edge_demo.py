@@ -88,11 +88,11 @@ def main():
     edge = (alpha > 8) & (alpha < 247)
     err = {k: float(np.abs(v[edge].astype(np.float32) - truth[edge]).mean()) for k, v in
            {'naive': naive, 'clean': clean}.items()}
-    print(f"edge error vs ground truth (0-255): plain {err['naive']:.2f}  RoomTake {err['clean']:.2f}  "
+    print(f"edge error vs ground truth (0-255): plain {err['naive']:.2f}  DepthStage {err['clean']:.2f}  "
           f"({100 * (1 - err['clean'] / err['naive']):.0f}% lower, {int(edge.sum())} edge pixels)")
     out = ROOT / 'docs' / 'edge-demo.png'
     cv.imwrite(str(out), np.hstack([label(shot, 'Input: bright wall'), label(naive, 'Plain alpha composite'),
-                                    label(clean, 'RoomTake edge cleanup')]))
+                                    label(clean, 'DepthStage edge cleanup')]))
     print(out)
 
 

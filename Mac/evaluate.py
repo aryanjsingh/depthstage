@@ -1,4 +1,4 @@
-"""Independent selfie check for a rear-only RoomTake solve.
+"""Independent selfie check for a rear-only DepthStage solve.
 
 For each reliable 2D background point use the earlier TrueDepth sample and
 predict its next position from the rear pose. Measure in native selfie pixels

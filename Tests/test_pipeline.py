@@ -1,4 +1,4 @@
-"""Automated verification test suite for RoomTake Mac & Studio pipelines."""
+"""Automated verification test suite for DepthStage Mac & Studio pipelines."""
 import json
 import sys
 import tempfile

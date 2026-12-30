@@ -24,7 +24,7 @@ def depthview(z,front):
 def template(w,h,cols,cell,top,height,labels,eyebrow):
     b=Image.new('RGB',(w,h),(13,15,17));d=ImageDraw.Draw(b)
     d.ellipse((33,33,46,46),fill='#c7f992')
-    d.text((58,39),'RoomTake',font=font(25,1),fill='#f6f6f2',anchor='lm')
+    d.text((58,39),'DepthStage',font=font(25,1),fill='#f6f6f2',anchor='lm')
     d.line((196,26,196,51),fill='#44484c',width=2)
     d.text((218,40),eyebrow,font=font(22,10),fill='#aab2b8',anchor='lm')
     for i,x in enumerate(cols):

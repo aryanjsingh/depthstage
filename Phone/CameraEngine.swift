@@ -28,7 +28,7 @@ struct Live {
 /// All capture callbacks, writer changes and motion callbacks are serialized.
 /// Only reduced preview images and health summaries cross to SwiftUI.
 final class CameraEngine:NSObject,AVCaptureDataOutputSynchronizerDelegate,AVCaptureAudioDataOutputSampleBufferDelegate {
-    private let q=DispatchQueue(label:"roomtake.capture",qos:.userInitiated)
+    private let q=DispatchQueue(label:"depthstage.capture",qos:.userInitiated)
     private lazy var motions:OperationQueue = {
         let queue=OperationQueue();queue.maxConcurrentOperationCount=1;queue.underlyingQueue=q;queue.qualityOfService = .userInitiated
         return queue

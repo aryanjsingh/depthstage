@@ -1,4 +1,4 @@
-"""Local metric reconstruction of RoomTake captures.
+"""Local metric reconstruction of DepthStage captures.
 
 TrueDepth is dynamic. Build one discontinuity-aware surface per exposure.
 The rear room is static where observed. Fuse rectified LiDAR keyframes in a
@@ -80,9 +80,9 @@ def save_usdz(dst,xyz,tri,normals,color_linear):
         stage=Usd.Stage.CreateNew(str(usdc.resolve()))
         UsdGeom.SetStageUpAxis(stage,UsdGeom.Tokens.y)
         UsdGeom.SetStageMetersPerUnit(stage,1.)
-        root=UsdGeom.Xform.Define(stage,'/RoomTake')
+        root=UsdGeom.Xform.Define(stage,'/DepthStage')
         stage.SetDefaultPrim(root.GetPrim())
-        surf=UsdGeom.Mesh.Define(stage,'/RoomTake/Scan')
+        surf=UsdGeom.Mesh.Define(stage,'/DepthStage/Scan')
         surf.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(np.ascontiguousarray(xyz,dtype=np.float32)))
         surf.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(np.full(len(tri),3,np.int32)))
         surf.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(np.ascontiguousarray(tri.ravel(),dtype=np.int32)))
@@ -93,11 +93,11 @@ def save_usdz(dst,xyz,tri,normals,color_linear):
         surf.CreateExtentAttr([Gf.Vec3f(*map(float,xyz.min(axis=0))),Gf.Vec3f(*map(float,xyz.max(axis=0)))])
         prim=surf.CreateDisplayColorPrimvar(UsdGeom.Tokens.vertex)
         prim.Set(Vt.Vec3fArray.FromNumpy(np.ascontiguousarray(color_linear,dtype=np.float32)))
-        mat=UsdShade.Material.Define(stage,'/RoomTake/Surface')
-        reader=UsdShade.Shader.Define(stage,'/RoomTake/Surface/Albedo')
+        mat=UsdShade.Material.Define(stage,'/DepthStage/Surface')
+        reader=UsdShade.Shader.Define(stage,'/DepthStage/Surface/Albedo')
         reader.CreateIdAttr('UsdPrimvarReader_float3')
         reader.CreateInput('varname',Sdf.ValueTypeNames.String).Set('displayColor')
-        sh=UsdShade.Shader.Define(stage,'/RoomTake/Surface/Material')
+        sh=UsdShade.Shader.Define(stage,'/DepthStage/Surface/Material')
         sh.CreateIdAttr('UsdPreviewSurface')
         sh.CreateInput('roughness',Sdf.ValueTypeNames.Float).Set(.88)
         sh.CreateInput('diffuseColor',Sdf.ValueTypeNames.Color3f).ConnectToSource(reader.ConnectableAPI(),'result')

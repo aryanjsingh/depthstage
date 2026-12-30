@@ -110,7 +110,7 @@ final class Take {
         front=try RecordingTrack(url:folder.appendingPathComponent("front.mov"),pair:rig.front,audio:rig.microphone != nil,fps:rig.choice.fps)
         rear=try RecordingTrack(url:folder.appendingPathComponent("rear.mov"),pair:rig.rear,audio:false,fps:rig.choice.fps)
         summary=rig.info
-        summary["format"]="RoomTake/1"
+        summary["format"]="DepthStage/1"
         summary["clock"]="host seconds"
         summary["depthEncoding"]="little-endian Float16 meters, row major, no padding"
         summary["intrinsics"]="fx fy cx cy in native unrotated pixels"

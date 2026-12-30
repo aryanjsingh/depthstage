@@ -1,4 +1,4 @@
-"""A local moving inspection of a RoomTake scan. Requires no rear RGB export.
+"""A local moving inspection of a DepthStage scan. Requires no rear RGB export.
 
 The first orbit freezes a selected exposure. The side view resumes the
 synchronised sensor sequence. The room view replays the recovered trajectory
@@ -77,7 +77,7 @@ def captions(img,index,title,aside,sub='',accent=CYAN,reverse=None):
         patch[:]=(patch*(.20+.80*(1.-(1.-k)**2))).astype(np.uint8)
     cv.line(img,(54,59),(78,59),accent[::-1],5,cv.LINE_AA)
     cv.line(img,(66,47),(66,71),accent[::-1],5,cv.LINE_AA)
-    label(img,(96,59),'RoomTake',30,WHITE,'bold')
+    label(img,(96,59),'DepthStage',30,WHITE,'bold')
     label(img,(w-55,59),aside,23,WHITE,right=True)
     label(img,(57,h-86),'%02d'%index,23,accent)
     cv.line(img,(113,h-103),(113,h-69),(105,105,105),1,cv.LINE_AA)

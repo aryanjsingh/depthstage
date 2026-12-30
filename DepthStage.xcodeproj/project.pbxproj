@@ -4,7 +4,7 @@
  classes = {};
  objectVersion = 77;
  objects = {
-    100000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoomTake.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    100000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DepthStage.app; sourceTree = BUILT_PRODUCTS_DIR; };
     100000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = Phone; sourceTree = "<group>"; };
     100000000000000000000003 = {isa = PBXGroup; children = (100000000000000000000002,100000000000000000000004,); sourceTree = "<group>"; };
     100000000000000000000004 = {isa = PBXGroup; children = (100000000000000000000001,); name = Products; sourceTree = "<group>"; };
@@ -15,7 +15,7 @@
         isa = PBXNativeTarget; buildConfigurationList = 10000000000000000000000A;
         buildPhases = (100000000000000000000006,100000000000000000000005,100000000000000000000007,);
         buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (100000000000000000000002,);
-        name = RoomTake; productName = RoomTake; productReference = 100000000000000000000001;
+        name = DepthStage; productName = DepthStage; productReference = 100000000000000000000001;
         productType = "com.apple.product-type.application";
     };
     100000000000000000000009 = {
@@ -30,7 +30,7 @@
     10000000000000000000000D = {isa = XCBuildConfiguration; baseConfigurationReference = 100000000000000000000010; buildSettings = {SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
     10000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; ENABLE_TESTABILITY = YES; DEBUG_INFORMATION_FORMAT = dwarf; ONLY_ACTIVE_ARCH = YES; }; name = Debug; };
     10000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; VALIDATE_PRODUCT = YES; }; name = Release; };
-    100000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = RoomTake.xcconfig; sourceTree = SOURCE_ROOT; };
+    100000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = DepthStage.xcconfig; sourceTree = SOURCE_ROOT; };
  };
  rootObject = 100000000000000000000009;
 }

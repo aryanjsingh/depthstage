@@ -9,7 +9,7 @@ import cv2 as cv
 @lru_cache(1)
 def lib():
     src=Path(__file__).absolute().with_name('Surface.cpp')
-    out=src.parent/'__pycache__'/'libRoomTakeSurface.dylib'
+    out=src.parent/'__pycache__'/'libDepthStageSurface.dylib'
     out.parent.mkdir(exist_ok=True)
     if not out.exists() or src.stat().st_mtime>out.stat().st_mtime:
         tmp=out.with_suffix('.%d.dylib'%os.getpid())
@@ -31,7 +31,7 @@ def read_mesh(f):
             if line.startswith('element vertex '):n=int(line.split()[-1])
             if line.startswith('element face '):m=int(line.split()[-1])
             if line=='end_header':break
-        if not n or not m:raise ValueError('Expected a binary RoomTake mesh')
+        if not n or not m:raise ValueError('Expected a binary DepthStage mesh')
         v=np.fromfile(s,[('p','<f8',3),('n','<f8',3),('color','u1',3)],count=n)
         ids=np.fromfile(s,[('m','u1'),('tri','<i4',3)],count=m)
         if len(ids)!=m or (ids['m']!=3).any():raise ValueError('Not a binary triangle list')

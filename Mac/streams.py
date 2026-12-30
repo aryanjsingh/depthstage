@@ -1,4 +1,4 @@
-"""Reader for local RoomTake/1 captures. All camera timestamps are host seconds."""
+"""Reader for local DepthStage/1 captures. All camera timestamps are host seconds."""
 import json, os, subprocess, shutil, math
 from collections import defaultdict
 from pathlib import Path
@@ -33,7 +33,7 @@ class Take:
     def __init__(self,folder):
         self.folder=Path(folder)
         self.meta=json.loads((self.folder/'take.json').read_text())
-        if self.meta.get('format')!='RoomTake/1':raise ValueError('Select a RoomTake folder, with take.json and both depth streams.')
+        if self.meta.get('format') not in ('DepthStage/1','RoomTake/1'):raise ValueError('Select a DepthStage folder, with take.json and both depth streams.')
         self.e=defaultdict(list)
         with (self.folder/'events.jsonl').open() as log:
             for row in log:

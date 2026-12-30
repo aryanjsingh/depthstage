@@ -113,7 +113,7 @@ struct TakeView:View {
                 if onDelete != nil {
                     Button(role:.destructive){confirmDelete=true}label:{Label("Delete take",systemImage:"trash").frame(maxWidth:.infinity,minHeight:34)}.buttonStyle(.bordered)
                 }
-                Text("You can also copy this folder from Files › On My iPhone › RoomTake. Both camera videos and depth data are included.").font(.footnote).foregroundStyle(.secondary)
+                Text("You can also copy this folder from Files › On My iPhone › DepthStage. Both camera videos and depth data are included.").font(.footnote).foregroundStyle(.secondary)
             }.padding(20)
         }.navigationTitle("Take details").navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Delete this take from your iPhone?",isPresented:$confirmDelete,titleVisibility:.visible){

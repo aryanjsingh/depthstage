@@ -1,7 +1,7 @@
-"""RoomTake end-to-end local compositor CLI.
+"""DepthStage end-to-end local compositor CLI.
 
 Runs the full TrueDepth + LiDAR + IMU virtual studio pipeline from a single
-command on any RoomTake/1 capture folder:
+command on any DepthStage/1 capture folder:
   1. Rear RGB-D + CoreMotion 6-DoF camera tracking (solve.py)
   2. Multi-person TrueDepth-gated BiRefNet-HR matting + 5-frame FB-gated
      optical-flow temporal stabilization (matte.py)
@@ -83,7 +83,7 @@ def export_camera(a, cam, work, out, settled=False):
     with np.load(Path(work) / 'camera.npz') as sol:
         quality = sol['edges']
         data = {
-            'format': 'RoomTake pose v1',
+            'format': 'DepthStage pose v1',
             'basis': 'right, down, forward. Camera to world. First front camera centre = origin.',
             'units': 'metres, seconds, pixels',
             'rotation': '3 x 3 row-major matrices',
@@ -345,9 +345,9 @@ def render_movies(a, work, dest, rooms, heading=None, blur=5.5, grade=True, comp
 
 
 def build_parser():
-    p = argparse.ArgumentParser(description='RoomTake local TrueDepth + LiDAR virtual studio compositor')
-    p.add_argument('take', help='Path to RoomTake/1 capture folder')
-    p.add_argument('--work', default='', help='Working cache folder (default: RoomTake/Work/<take-name>)')
+    p = argparse.ArgumentParser(description='DepthStage local TrueDepth + LiDAR virtual studio compositor')
+    p.add_argument('take', help='Path to DepthStage/1 capture folder')
+    p.add_argument('--work', default='', help='Working cache folder (default: DepthStage/Work/<take-name>)')
     p.add_argument('--out', default=str(ROOT / 'Renders'), help='Output directory for final renders')
     p.add_argument('--rooms', nargs='+', default=['Studio3D'],
                    help=f'Rooms to render: {list(STUDIO_ROOMS) + list(ROOM_DATA)}')

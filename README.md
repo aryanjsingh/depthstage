@@ -1,8 +1,8 @@
-# RoomTake
+# DepthStage: iPhone Virtual Production Pipeline
 
 **Record yourself anywhere with an iPhone Pro and come out standing in a 3D studio, with the camera move intact.**
 
-RoomTake is an iPhone recorder plus a Mac pipeline. The phone films you with the front camera while the rear camera and LiDAR watch the room behind the phone. The Mac works out how the phone moved, cuts you out with hair detail, renders a 3D room from the same moving camera, and puts you in it with matching light.
+DepthStage is an iPhone recorder plus a Mac pipeline. The phone films you with the front camera while the rear camera and LiDAR watch the room behind the phone. The Mac works out how the phone moved, cuts you out with hair detail, renders a 3D room from the same moving camera, and puts you in it with matching light.
 
 ![Wireframe, clay and final render of the same handheld camera move](docs/set-reel.gif)
 
@@ -10,7 +10,7 @@ RoomTake is an iPhone recorder plus a Mac pipeline. The phone films you with the
 
 ![Hair edge cleanup on a synthetic subject](docs/edge-demo.png)
 
-*The hair-edge step on a synthetic subject. A plain composite drags the bright wall along with every strand. RoomTake solves for the real hair colour first.*
+*The hair-edge step on a synthetic subject. A plain composite drags the bright wall along with every strand. DepthStage solves for the real hair colour first.*
 
 > The demos contain no footage of a person on purpose. My test takes show my face and my home, so they are not in this repo.
 
@@ -37,7 +37,7 @@ A shot looks real when four things agree:
 3. **Light:** the light on the face comes from where the virtual window is.
 4. **Lens:** focus, motion blur and grain match.
 
-An iPhone Pro already has the sensors to measure the first three. RoomTake records them all at once.
+An iPhone Pro already has the sensors to measure the first three. DepthStage records them all at once.
 
 ## How it works, step by step
 
@@ -52,7 +52,7 @@ motion sensor (100 Hz)   ──┘   └─> 3 cut out person   4 find lights┘
 
 **1. Solve the camera (`solve.py`, `calibration.py`).** The front camera mostly sees a face, which is useless for tracking a room. So the *rear* camera does the tracking. Features matched between rear frames get real distances from LiDAR, and the motion sensor supplies rotation. The result is a six-degree-of-freedom path for the front camera, in metres.
 
-**2. Remove drift (`loop_closure.py`, `path_refine.py`).** Small errors add up, so after a full turn the same wall lands in two places. RoomTake finds moments when the camera sees the same spot again and adjusts the whole path, together with the motion sensor's bias, until they line up.
+**2. Remove drift (`loop_closure.py`, `path_refine.py`).** Small errors add up, so after a full turn the same wall lands in two places. DepthStage finds moments when the camera sees the same spot again and adjusts the whole path, together with the motion sensor's bias, until they line up.
 
 **3. Cut out the person (`matte.py`, `subject.py`, `hair_matte.py`).** Three models and one sensor each cover what the others miss:
 - BiRefNet makes the first high-resolution mask.
@@ -61,7 +61,7 @@ motion sensor (100 Hz)   ──┘   └─> 3 cut out person   4 find lights┘
 - ViTMatte refines hair at native resolution, in tiles that blend without seams.
 - Optical flow then steadies the mask over five frames, only where the motion is trustworthy.
 
-**4. Find the lights (`light_probe.py`).** Both cameras and their exposure values are combined into an HDR map of the real room. From it RoomTake estimates where the window and lamps are, their colour temperature, and the contrast between lit and shadow sides.
+**4. Find the lights (`light_probe.py`).** Both cameras and their exposure values are combined into an HDR map of the real room. From it DepthStage estimates where the window and lamps are, their colour temperature, and the contrast between lit and shadow sides.
 
 **5. Render the set (`Studio/studio_render.py`).** A script builds the room in Blender and turns it so its window sits where your real window was. Cycles renders it through the solved camera with matching lens, focus distance from TrueDepth, and real motion blur.
 
@@ -89,7 +89,7 @@ The first three measure how well the result agrees with the recording. They don'
 You need an Apple Silicon Mac, Python 3.12, `ffmpeg`, and Blender 5.x.
 
 ```bash
-git clone https://github.com/aryanjsingh/roomtake && cd roomtake
+git clone https://github.com/aryanjsingh/depthstage && cd depthstage
 python3.12 -m venv .venv && .venv/bin/pip install -r Mac/requirements.txt
 
 .venv/bin/python Tests/test_pipeline.py     # 10 tests, a few seconds, no downloads
@@ -111,7 +111,7 @@ Add `--render-mode clay` or `--render-mode wireframe` for the other passes.
 **Phone.** You need a Pro iPhone with rear LiDAR (12 Pro or newer). The app checks at launch whether your model can run both depth cameras together. I have only tested the 16 Pro Max.
 
 1. Create `Signing.local.xcconfig` with `DEVELOPMENT_TEAM = <your team id>` and your own `PRODUCT_BUNDLE_IDENTIFIER`.
-2. Open `RoomTake.xcodeproj` and run it on the phone.
+2. Open `DepthStage.xcodeproj` and run it on the phone.
 3. Face a window, keep both lenses clear, record, then copy the take folder to the Mac.
 
 **Mac.**

@@ -1,4 +1,4 @@
-"""Synchronized VFX layer breakdown reel for RoomTake captures.
+"""Synchronized VFX layer breakdown reel for DepthStage captures.
 
 Combines real measured streams (Raw RGB, TrueDepth colorized depth, Alpha Matte)
 with exact camera-matched 3D Blender passes (Wireframe + Metric 6-DoF Grid,
@@ -90,12 +90,12 @@ def draw_hud(img, take, cam_frames, idx, act_num, badge_text, subtitle):
     f_sub = font(25, 1)
     f_pose = mono(17)
 
-    # Top-left pill: brand dot + RoomTake + active layer badge (100% legible over white alpha!)
+    # Top-left pill: brand dot + DepthStage + active layer badge (100% legible over white alpha!)
     b_box = f_badge.getbbox(f'·  {badge_text}')
     tl_w = 210 + (b_box[2] - b_box[0]) + 28
     _pill(draw, (30, 20, 30 + tl_w, 68), radius=14)
     draw.ellipse((48, 37, 62, 51), fill=SIGNAL + (255,))
-    draw.text((74, 44), 'RoomTake', font=f_brand, fill=WHITE + (255,), anchor='lm')
+    draw.text((74, 44), 'DepthStage', font=f_brand, fill=WHITE + (255,), anchor='lm')
     draw.text((224, 44), f'·  {badge_text}', font=f_badge, fill=CYAN + (255,), anchor='lm')
 
     # Top-right pill: timecode + camera shutter/ISO
