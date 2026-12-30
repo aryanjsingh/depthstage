@@ -1,0 +1,36 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+    100000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoomTake.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    100000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = Phone; sourceTree = "<group>"; };
+    100000000000000000000003 = {isa = PBXGroup; children = (100000000000000000000002,100000000000000000000004,); sourceTree = "<group>"; };
+    100000000000000000000004 = {isa = PBXGroup; children = (100000000000000000000001,); name = Products; sourceTree = "<group>"; };
+    100000000000000000000005 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    100000000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    100000000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    100000000000000000000008 = {
+        isa = PBXNativeTarget; buildConfigurationList = 10000000000000000000000A;
+        buildPhases = (100000000000000000000006,100000000000000000000005,100000000000000000000007,);
+        buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (100000000000000000000002,);
+        name = RoomTake; productName = RoomTake; productReference = 100000000000000000000001;
+        productType = "com.apple.product-type.application";
+    };
+    100000000000000000000009 = {
+        isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; TargetAttributes = {100000000000000000000008 = {CreatedOnToolsVersion = 27.0; ProvisioningStyle = Automatic; }; }; };
+        buildConfigurationList = 10000000000000000000000B; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en,Base,);
+        mainGroup = 100000000000000000000003; preferredProjectObjectVersion = 77;
+        productRefGroup = 100000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (100000000000000000000008,);
+    };
+    10000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (10000000000000000000000C,10000000000000000000000D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    10000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (10000000000000000000000E,10000000000000000000000F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    10000000000000000000000C = {isa = XCBuildConfiguration; baseConfigurationReference = 100000000000000000000010; buildSettings = {SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG"; }; name = Debug; };
+    10000000000000000000000D = {isa = XCBuildConfiguration; baseConfigurationReference = 100000000000000000000010; buildSettings = {SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+    10000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; ENABLE_TESTABILITY = YES; DEBUG_INFORMATION_FORMAT = dwarf; ONLY_ACTIVE_ARCH = YES; }; name = Debug; };
+    10000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; VALIDATE_PRODUCT = YES; }; name = Release; };
+    100000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = RoomTake.xcconfig; sourceTree = SOURCE_ROOT; };
+ };
+ rootObject = 100000000000000000000009;
+}

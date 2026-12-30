@@ -1,0 +1,4 @@
+-r requirements.txt
+open3d==0.20.0
+trimesh==5.2.6
+usd-core==26.11

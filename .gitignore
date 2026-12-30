@@ -1,0 +1,16 @@
+Signing.local.xcconfig
+xcuserdata/
+DerivedData/
+.DS_Store
+.venv/
+__pycache__/
+# Recordings, scans and renders stay on your machine
+Takes/
+Scans/
+Renders/
+Work/
+# Fetched by Scripts/fetch.py
+Models/
+Studio/Assets/
+Studio/Art/
+*.blend
